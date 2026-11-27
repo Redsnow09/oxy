@@ -191,6 +191,34 @@
   #toast { border-radius: 18px; border: 1px solid var(--edge); background: rgba(28,32,38,.96);
            box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 16px 34px -14px rgba(0,0,0,.8); }
   .spin { border-color: rgba(0,0,0,.35); border-top-color: var(--eye); filter: drop-shadow(0 0 6px rgba(111,231,245,.6)); }
+
+  /* ===== неоновое свечение как на сайте (просьба владельца 2026-11-27) ===== */
+  /* карточки: светящаяся бирюзовая кромка */
+  .card { border: 1px solid transparent;
+          background: linear-gradient(160deg, rgba(48,54,62,.9), rgba(28,32,38,.9) 50%, rgba(22,25,30,.92)) padding-box,
+                      linear-gradient(135deg, rgba(111,231,245,.85), rgba(111,231,245,.25) 45%, rgba(230,132,180,.45)) border-box;
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 0 18px rgba(111,231,245,.18), 0 24px 50px -22px rgba(0,0,0,.75); }
+  /* стартовый экран — панель с переливающейся неоновой рамкой, как шапка сайта */
+  .start { margin-top: 18px; padding: 26px 20px 22px; border-radius: 28px; border: 1.5px solid transparent;
+           background: linear-gradient(160deg, rgba(48,54,62,.92), rgba(28,32,38,.92) 50%, rgba(22,25,30,.94)) padding-box,
+                       linear-gradient(135deg, var(--eye), var(--lime) 50%, var(--pink)) border-box;
+           box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 26px rgba(111,231,245,.22), 0 0 40px -6px rgba(230,132,180,.18),
+                       0 30px 60px -24px rgba(0,0,0,.8); }
+  .start .card { box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .start .big-logo { filter: invert(1) drop-shadow(0 0 10px rgba(111,231,245,.9)) drop-shadow(0 0 26px rgba(111,231,245,.45)); }
+  header .logo { filter: invert(1) drop-shadow(0 0 6px rgba(111,231,245,.9)); }
+  /* главная кнопка — неон голубой, как «Додати на екран» на сайте */
+  .btn { color: #06202E; background: linear-gradient(180deg, #8AD6FF, #3DB8FF);
+         box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 22px rgba(61,184,255,.75), 0 0 46px rgba(61,184,255,.35), 0 8px 18px -8px rgba(0,0,0,.6); }
+  #find, #g-go { animation: neonpulse 1.8s ease-in-out infinite; }
+  @keyframes neonpulse { 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 32px rgba(61,184,255,.95), 0 0 64px rgba(61,184,255,.5), 0 8px 18px -8px rgba(0,0,0,.6); } }
+  .btn.ghost { color: var(--text); background: rgba(0,0,0,.24);
+               box-shadow: inset 0 2px 6px rgba(0,0,0,.45), 0 0 0 1px rgba(61,184,255,.55), 0 0 14px rgba(61,184,255,.25); }
+  /* значки строк и кнопки шапки — неоновые кольца */
+  .row .ic { box-shadow: inset 0 2px 5px rgba(0,0,0,.45), 0 0 0 1.5px var(--eye), 0 0 12px rgba(111,231,245,.55); }
+  .icon-btn { box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1px rgba(111,231,245,.55), 0 0 12px rgba(111,231,245,.3); }
+  h2 { color: var(--eye); text-shadow: 0 0 10px rgba(111,231,245,.55); }
+  @media (prefers-reduced-motion: reduce) { #find, #g-go { animation: none; } }
 </style>
 </head>
 <body>
