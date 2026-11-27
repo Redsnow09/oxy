@@ -138,6 +138,59 @@
   .field button { background: none; border: 0; padding: 0 14px; color: var(--muted); cursor: pointer; height: 48px; }
   .result-ic { width: 54px; height: 54px; display: block; margin: 0 auto 8px; }
   .result h3 { text-align: center; }
+
+  /* ===== Утверждённый стиль «Neo-Tactile» (выбор владельца 2026-11-27; образец — site/oxy/page_neo.html):
+     графитовый фон с мягким светом, матовое стекло со светлой кромкой, «таблетки», светящиеся кольца цвета OXY. ===== */
+  :root {
+    --bg0: #0D0F12; --bg1: #1B1F25; --bg2: #2B3038;
+    --glass: rgba(255,255,255,.065); --glass-hi: rgba(255,255,255,.12); --edge: rgba(255,255,255,.16);
+    --text: #E9EDF2; --muted: #9AA4AF; --pill-ink: #1B1F25; --line: rgba(255,255,255,.08);
+  }
+  body { background:
+           radial-gradient(60% 40% at 12% 8%, rgba(255,255,255,.16), transparent 70%),
+           radial-gradient(50% 35% at 95% 35%, rgba(230,132,180,.12), transparent 70%),
+           radial-gradient(60% 40% at 0% 70%, rgba(221,246,80,.07), transparent 70%),
+           radial-gradient(60% 40% at 100% 100%, rgba(111,231,245,.10), transparent 70%),
+           linear-gradient(160deg, var(--bg2) 0%, var(--bg1) 38%, var(--bg0) 100%);
+         background-attachment: fixed; }
+  /* стекло */
+  .card, dialog { border-radius: 26px; border: 1px solid var(--edge);
+          background: linear-gradient(160deg, var(--glass-hi), var(--glass) 45%, rgba(255,255,255,.035));
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 24px 50px -22px rgba(0,0,0,.75);
+          -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
+  dialog { background: linear-gradient(160deg, rgba(48,54,62,.97), rgba(28,32,38,.97) 50%, rgba(22,25,30,.98)); }
+  .row + .row { border-top-color: var(--line); }
+  button.row:active { background: rgba(0,0,0,.2); }
+  h2 { color: var(--muted); }
+  /* круглые кнопки шапки — стеклянные */
+  .icon-btn { border-radius: 50%; border: 1px solid var(--edge); background: linear-gradient(160deg, var(--glass-hi), var(--glass));
+              box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 8px 18px -10px rgba(0,0,0,.7); }
+  /* главная кнопка — светящаяся бирюзовая «таблетка»; второстепенная — углублённая тёмная */
+  .btn { color: var(--pill-ink); background: linear-gradient(180deg, #B4F3FA, var(--eye));
+         box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 0 18px rgba(111,231,245,.45), 0 8px 18px -8px rgba(0,0,0,.6); }
+  .btn.ghost { color: var(--text); border: 0; background: rgba(0,0,0,.24);
+               box-shadow: inset 0 2px 6px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.06); }
+  /* поле ввода — «лунка» */
+  .field { border: 0; border-radius: 16px; background: rgba(0,0,0,.28);
+           box-shadow: inset 0 2px 8px rgba(0,0,0,.5), inset 0 -1px 0 rgba(255,255,255,.06); }
+  .field:focus-within { box-shadow: inset 0 2px 8px rgba(0,0,0,.5), 0 0 0 1.5px var(--eye), 0 0 14px rgba(111,231,245,.35); }
+  /* переключатель: лунка + светящийся бегунок */
+  .sw span { background: rgba(0,0,0,.3); border: 0; box-shadow: inset 0 2px 5px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,255,255,.06); }
+  .sw span::after { background: linear-gradient(180deg, #F4F6F9, #C9CFD7); box-shadow: 0 2px 5px rgba(0,0,0,.5); }
+  .sw input:checked + span { background: rgba(111,231,245,.22); border: 0; box-shadow: inset 0 2px 5px rgba(0,0,0,.45), 0 0 12px rgba(111,231,245,.35); }
+  .sw input:checked + span::after { background: linear-gradient(180deg, #B4F3FA, var(--eye)); box-shadow: 0 0 10px rgba(111,231,245,.7); }
+  /* номера шагов — светящиеся кольца */
+  .steps .row .n { background: radial-gradient(circle, #1A1E24 58%, transparent 60%); color: var(--text);
+                   box-shadow: 0 0 0 2px var(--eye), 0 0 12px rgba(111,231,245,.6); }
+  /* иконки строк — в светящемся кольце-лунке */
+  .row .ic { padding: 6px; border-radius: 50%; background: rgba(0,0,0,.24);
+             box-shadow: inset 0 2px 5px rgba(0,0,0,.45), 0 0 0 1.5px rgba(111,231,245,.55), 0 0 10px rgba(111,231,245,.25); }
+  .row .ic.warn { box-shadow: inset 0 2px 5px rgba(0,0,0,.45), 0 0 0 1.5px rgba(237,115,52,.7), 0 0 10px rgba(237,115,52,.3); }
+  .note { border-radius: 20px; background: rgba(0,0,0,.24); border: 0;
+          box-shadow: inset 0 2px 6px rgba(0,0,0,.45), 0 0 0 1.5px rgba(237,115,52,.6), 0 0 12px rgba(237,115,52,.25); }
+  #toast { border-radius: 18px; border: 1px solid var(--edge); background: rgba(28,32,38,.96);
+           box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 16px 34px -14px rgba(0,0,0,.8); }
+  .spin { border-color: rgba(0,0,0,.35); border-top-color: var(--eye); filter: drop-shadow(0 0 6px rgba(111,231,245,.6)); }
 </style>
 </head>
 <body>
@@ -155,8 +208,9 @@
       <div id="ready" style="display:grid; gap:18px; width:100%; justify-items:center">
         <div class="card steps">
           <div class="row"><span class="n">1</span><span class="tx">Увімкніть робота й покладіть телефон поруч. Якщо робот уже був увімкнений — вимкніть і знову увімкніть: після увімкнення він 3 хвилини чекає на телефон.</span></div>
-          <div class="row"><span class="n">2</span><span class="tx">Натисніть «Знайти робота».</span></div>
-          <div class="row"><span class="n">3</span><span class="tx">Виберіть у списку <b>OXY‑…</b> і натисніть «Підключити».</span></div>
+          <div class="row"><span class="n">2</span><span class="tx">Увімкніть Bluetooth на телефоні.</span></div>
+          <div class="row"><span class="n">3</span><span class="tx">Натисніть «Знайти робота».</span></div>
+          <div class="row"><span class="n">4</span><span class="tx">Виберіть у списку <b>OXY‑…</b> і натисніть «Підключити».</span></div>
         </div>
         <button class="btn wide" id="find">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>
