@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&subset=cyrillic,latin&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
   /* Веб-версия приложения OXY: связь с роботом по Bluetooth прямо из Chrome (Web Bluetooth), без установки.
      Протокол — C:\mbota\app\PROTOCOL.md; логика перенесена из oxy_app/lib/*.dart. Стиль — как у сайта redsnow09.github.io/oxy. */
@@ -152,7 +154,7 @@
 
       <div id="ready" style="display:grid; gap:18px; width:100%; justify-items:center">
         <div class="card steps">
-          <div class="row"><span class="n">1</span><span class="tx">Увімкніть робота й покладіть телефон поруч.</span></div>
+          <div class="row"><span class="n">1</span><span class="tx">Увімкніть робота й покладіть телефон поруч. Якщо робот уже був увімкнений — вимкніть і знову увімкніть: після увімкнення він 3 хвилини чекає на телефон.</span></div>
           <div class="row"><span class="n">2</span><span class="tx">Натисніть «Знайти робота».</span></div>
           <div class="row"><span class="n">3</span><span class="tx">Виберіть у списку <b>OXY‑…</b> і натисніть «Підключити».</span></div>
         </div>
@@ -160,6 +162,8 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>
           Знайти робота
         </button>
+        <button class="btn ghost wide install-btn" hidden>
+          <img src="icons/icon-192.png" alt="" width="26" height="26" style="border-radius:7px">Додати OXY на екран телефону</button>
         <p class="muted">Якщо Chrome напише, що йому потрібен дозвіл на пошук пристроїв поблизу, натисніть <b>«Змінити дозволи»</b> →
           <b>«Пристрої поблизу»</b> → <b>«Дозволити»</b> і поверніться сюди. Це потрібно один раз, щоб говорити з роботом по Bluetooth. Сторінка нічого не збирає:
           <a href="privacy.html">політика конфіденційності</a>.</p>
@@ -250,10 +254,17 @@
           <span class="tx"><div class="t">Реакції на рух</div><div class="s" id="s-motion"></div></span>
           <span class="sw"><input type="checkbox" id="sw-motion"><span></span></span></label>
       </div>
+      <div class="card" id="place-card" hidden>
+        <button class="row" id="go-place"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span class="tx"><div class="t" id="t-place">Моє місце</div><div class="s" id="s-place"></div></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
       <div class="card">
         <button class="row" id="ota"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>
           <span class="tx"><div class="t">Перевірити оновлення</div><div class="s" id="s-ver"></div></span></button>
       </div>
+      <button class="btn ghost wide install-btn" hidden style="margin-top:8px">
+        <img src="icons/icon-192.png" alt="" width="26" height="26" style="border-radius:7px">Додати OXY на екран телефону</button>
     </div>
   </section>
 
@@ -272,6 +283,22 @@
         <span class="tx"><div class="t">Інша мережа…</div><div class="s">Якщо вашої мережі немає в списку (прихована мережа)</div></span></button>
     </div>
     <div style="margin-top:22px" id="w-forget-box" hidden><button class="btn ghost wide" id="w-forget"></button></div>
+  </section>
+</div>
+
+<!-- ===== 4. Моє місце (прошивка 0.38+) ===== -->
+<div class="wrap">
+  <section id="v-place" hidden>
+    <header>
+      <button class="icon-btn" id="p-back" title="Назад" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>Моє місце</h1>
+    </header>
+    <p class="muted" style="margin:0 4px 12px">За цим місцем робот показуватиме погоду та повітряні тривоги саме для вашої громади.
+      Почніть вводити назву міста, селища чи громади.</p>
+    <div class="field" style="margin-bottom:12px"><input id="p-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Наприклад: Нерубайська"></div>
+    <div id="p-list"></div>
+    <p class="muted" id="p-hint" style="margin:6px 4px 0">Живете в селі? Введіть назву громади, до якої воно належить.</p>
+    <div style="margin-top:18px" id="p-auto-box" hidden><button class="btn ghost wide" id="p-auto">Визначати автоматично (за інтернетом)</button></div>
   </section>
 </div>
 
@@ -450,7 +477,7 @@ let view = 'start', info = null, timer = null, toastT = null, cmdBusy = false;
 
 function show(v) {
   view = v;
-  for (const s of ['start', 'guide', 'busy', 'robot', 'wifi']) $('v-' + s).hidden = s !== v;
+  for (const s of ['start', 'guide', 'busy', 'robot', 'wifi', 'place']) $('v-' + s).hidden = s !== v;
   window.scrollTo(0, 0);
 }
 function busy(t, s = '') { $('busy-t').textContent = t; $('busy-s').textContent = s; show('busy'); }
@@ -491,7 +518,11 @@ async function find() {
     try { localStorage.setItem('oxy_connected', '1'); } catch {} // подсказку больше не показывать
     openRobot();
   } catch (e) {
-    if (e?.name === 'NotFoundError' && /cancel/i.test(e.message)) { show('start'); return; } // покупатель закрыл список
+    if (e?.name === 'NotFoundError' && /cancel/i.test(e.message)) { // покупатель закрыл список (часто — робота в нём не было)
+      show('start');
+      toast('Немає робота в списку? Вимкніть і знову увімкніть його — після увімкнення він 3 хвилини чекає на телефон.');
+      return;
+    }
     disconnect();
     show('start');
     if (e?.name === 'NotFoundError') toast('Bluetooth недоступний — увімкніть Bluetooth на телефоні');
@@ -528,6 +559,7 @@ function onLine(l) {
   else if (l.key === 'MOTION') f.motion = str(l, 'on');
   else if (l.key === 'BATT') f.batt_mv = str(l, 'mv');
   else if (l.key === 'WIFIJOIN') f.join = str(l, 'ok');
+  else if (l.key === 'PLACE' && num(l, 'ok') === 1) { f.place = str(l, 'mode'); f.place_name = str(l, 'name', '-'); }
   else return;
   render();
 }
@@ -581,6 +613,16 @@ function render() {
     ? 'Радіє, коли беруть на руки, лякається трясіння'
     : 'Датчик руху не відкалібровано — реакції не працюють';
   $('s-ver').textContent = 'Зараз версія ' + str(i, 'ver', '?');
+
+  // место (только прошивка 0.38+: в INFO есть поле place)
+  const hasPlace = 'place' in i.f;
+  $('place-card').hidden = !hasPlace;
+  if (hasPlace) {
+    const manual = str(i, 'place') === 'manual', pn = hexToText(str(i, 'place_name', '-'));
+    $('t-place').textContent = manual && pn ? 'Моє місце: ' + pn : 'Моє місце';
+    $('s-place').textContent = manual ? 'Погода й тривоги — для цієї громади. Натисніть, щоб змінити'
+      : 'Визначається автоматично. У селі може бути неточно — натисніть і вкажіть свою громаду';
+  }
 }
 
 async function cmd(command, key) {
@@ -700,6 +742,89 @@ $('w-forget').addEventListener('click', async () => {
   catch (e) { toast('Не вдалося: ' + errText(e)); }
 });
 
+// --- Моє місце: громада → погода и тревоги (команда «place set lat;lon;H-R-O;имя», прошивка 0.38+) ---
+let places = null;
+function loadPlaces() {
+  if (window.OXY_PLACES) return Promise.resolve(window.OXY_PLACES);
+  return new Promise((res, rej) => {
+    const sc = document.createElement('script');
+    sc.src = 'places.js'; sc.onload = () => res(window.OXY_PLACES); sc.onerror = rej;
+    document.head.append(sc);
+  });
+}
+const norm = s => s.toLowerCase().replace(/[ʼ’'`"«»]/g, '').replace(/ё/g, 'е');
+
+async function openPlace() {
+  show('place');
+  $('p-auto-box').hidden = !info || str(info, 'place') !== 'manual';
+  $('p-q').value = ''; $('p-list').textContent = '';
+  try {
+    const d = await loadPlaces();
+    places = d.p.map(p => ({ p, key: norm(p[0] + ' ' + p[1]), short: norm(p[1]), sub: [d.r[p[2]], d.o[p[3]]].filter(Boolean).join(', ') }));
+  } catch { toast('Не вдалося завантажити список місць. Перевірте інтернет.'); }
+  $('p-q').focus();
+}
+
+function searchPlace() {
+  const q = norm($('p-q').value.trim()), list = $('p-list');
+  list.textContent = '';
+  if (!places || q.length < 2) return;
+  const hits = places.filter(x => x.key.includes(q))
+    .sort((a, b) => (b.short.startsWith(q) - a.short.startsWith(q)) || a.p[0].localeCompare(b.p[0], 'uk')).slice(0, 40);
+  if (!hits.length) {
+    list.innerHTML = '<div class="card"><div class="row"><span class="tx">Нічого не знайдено. Спробуйте коротше — перші літери назви.</span></div></div>';
+    return;
+  }
+  const card = document.createElement('div'); card.className = 'card';
+  for (const x of hits) {
+    const b = document.createElement('button'); b.className = 'row';
+    b.innerHTML = '<span class="tx"><div class="t"></div><div class="s"></div></span>';
+    b.querySelector('.t').textContent = x.p[0];
+    b.querySelector('.s').textContent = x.sub;
+    b.addEventListener('click', () => choosePlace(x));
+    card.append(b);
+  }
+  list.append(card);
+}
+
+async function choosePlace(x) {
+  const v = await message({ title: x.p[0], text: `${x.sub}. Робот показуватиме погоду й повітряні тривоги для цієї громади. Перевірте, що це саме ваше місце.`,
+    buttons: [{ label: 'Скасувати', value: 'no', ghost: true }, { label: 'Так, це моє місце', value: 'yes' }] });
+  if (v !== 'yes') return;
+  const [, name, , , lat, lon, hro] = x.p;
+  try {
+    const l = await request(`place set ${lat.toFixed(4)};${lon.toFixed(4)};${hro};${name}`, 'PLACE');
+    if (num(l, 'ok') !== 1) throw new UkError('робот не прийняв це місце — оновіть програму робота');
+    toast(`Готово! Тепер погода й тривоги — для «${name}». Погода з’явиться за хвилину.`);
+    backToRobot();
+  } catch (e) { toast('Не вдалося: ' + errText(e)); }
+}
+
+$('go-place').addEventListener('click', openPlace);
+$('p-back').addEventListener('click', backToRobot);
+$('p-q').addEventListener('input', searchPlace);
+$('p-auto').addEventListener('click', async () => {
+  try { await request('place auto', 'PLACE'); toast('Місце знову визначається автоматично.'); backToRobot(); }
+  catch (e) { toast('Не вдалося: ' + errText(e)); }
+});
+
+// --- значок OXY на экране телефона (Chrome сам ставит страницу как приложение) ---
+let installEv = null;
+const standalone = () => matchMedia('(display-mode: standalone)').matches;
+function showInstall(on) { for (const b of document.querySelectorAll('.install-btn')) b.hidden = !on || standalone(); }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; showInstall(true); });
+window.addEventListener('appinstalled', () => {
+  installEv = null; showInstall(false);
+  toast('Готово! Значок OXY з’явився на екрані телефону — відкривайте робота з нього.');
+});
+for (const b of document.querySelectorAll('.install-btn')) b.addEventListener('click', async () => {
+  if (!installEv) return;
+  installEv.prompt();
+  try { await installEv.userChoice; } catch {}
+  installEv = null; showInstall(false);
+});
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+
 // --- проверка браузера ---
 (async function init() {
   const ua = navigator.userAgent;
@@ -719,7 +844,7 @@ $('w-forget').addEventListener('click', async () => {
   // из мастера на главной: шаги уже пройдены — остаётся одна кнопка
   if (location.hash === '#go') {
     document.querySelector('#ready .steps').hidden = true;
-    document.querySelector('.start > p').textContent = 'Натисніть кнопку, виберіть у списку OXY‑… і натисніть «Підключити».';
+    document.querySelector('.start > p').textContent = 'Натисніть кнопку, виберіть у списку OXY‑… і натисніть «Підключити». Робота немає в списку — вимкніть і знову увімкніть його.';
   }
   try {
     if (navigator.bluetooth.getAvailability && !(await navigator.bluetooth.getAvailability())) {
