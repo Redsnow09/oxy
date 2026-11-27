@@ -235,7 +235,7 @@
 
       <div id="ready" style="display:grid; gap:18px; width:100%; justify-items:center">
         <div class="card steps">
-          <div class="row"><span class="n">1</span><span class="tx">Увімкніть робота й покладіть телефон поруч. Якщо робот уже був увімкнений — вимкніть і знову увімкніть: після увімкнення він 3 хвилини чекає на телефон.</span></div>
+          <div class="row"><span class="n">1</span><span class="tx">Увімкніть робота й натисніть кнопку збоку — угорі праворуч на екрані з’явиться значок Bluetooth. Покладіть телефон поруч.</span></div>
           <div class="row"><span class="n">2</span><span class="tx">Увімкніть Bluetooth на телефоні.</span></div>
           <div class="row"><span class="n">3</span><span class="tx">Натисніть «Знайти робота».</span></div>
           <div class="row"><span class="n">4</span><span class="tx">Виберіть у списку <b>OXY‑…</b> і натисніть «Підключити».</span></div>
@@ -602,7 +602,7 @@ async function find() {
   } catch (e) {
     if (e?.name === 'NotFoundError' && /cancel/i.test(e.message)) { // покупатель закрыл список (часто — робота в нём не было)
       show('start');
-      toast('Немає робота в списку? Вимкніть і знову увімкніть його — після увімкнення він 3 хвилини чекає на телефон.');
+      toast('Немає робота в списку? Натисніть кнопку збоку на роботі — коли вгорі праворуч з’явиться значок Bluetooth, шукайте знову.');
       return;
     }
     disconnect();
@@ -926,7 +926,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWor
   // из мастера на главной: шаги уже пройдены — остаётся одна кнопка
   if (location.hash === '#go') {
     document.querySelector('#ready .steps').hidden = true;
-    document.querySelector('.start > p').textContent = 'Натисніть кнопку, виберіть у списку OXY‑… і натисніть «Підключити». Робота немає в списку — вимкніть і знову увімкніть його.';
+    document.querySelector('.start > p').textContent = 'Натисніть кнопку, виберіть у списку OXY‑… і натисніть «Підключити». Робота немає в списку — натисніть кнопку збоку на роботі.';
   }
   try {
     if (navigator.bluetooth.getAvailability && !(await navigator.bluetooth.getAvailability())) {
