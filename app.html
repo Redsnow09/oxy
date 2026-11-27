@@ -219,6 +219,40 @@
   .icon-btn { box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1px rgba(111,231,245,.55), 0 0 12px rgba(111,231,245,.3); }
   h2 { color: var(--eye); text-shadow: 0 0 10px rgba(111,231,245,.55); }
   @media (prefers-reduced-motion: reduce) { #find, #g-go { animation: none; } }
+
+  /* ===== экран «Інструкція»: оформление как на сайте (Neo-Tactile) ===== */
+  .help { display: grid; gap: 14px; padding-bottom: 20px; }
+  .help .card { padding: 20px 18px; margin: 0; }
+  .help h2 { font-size: 22px; font-weight: 800; color: var(--text); text-shadow: none; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .help p { margin: 0 0 10px; }
+  .help .team { margin: 0; padding: 14px 16px; border-radius: 18px; font-size: 15px; color: var(--muted); text-align: center;
+                background: rgba(0,0,0,.22); box-shadow: inset 0 2px 6px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.06); }
+  .help .keys { display: grid; gap: 12px; margin-top: 8px; }
+  .help .key { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 14px; }
+  .help .key p { margin: 0; color: var(--muted); font-size: 15px; }
+  .help .dur { text-align: center; font-size: 14px; font-weight: 800; color: #1B1F25; padding: 8px 6px; border-radius: 999px; }
+  .help .k1 .dur { background: linear-gradient(180deg, #ECFB8A, var(--lime)); box-shadow: 0 0 14px rgba(221,246,80,.4); }
+  .help .k2 .dur { background: linear-gradient(180deg, #F9B48E, var(--orange)); box-shadow: 0 0 14px rgba(237,115,52,.4); }
+  .help .well { border-radius: 18px; padding: 14px 16px; margin-top: 12px; background: rgba(0,0,0,.24); font-size: 15px;
+                box-shadow: inset 0 2px 8px rgba(0,0,0,.5), inset 0 -1px 0 rgba(255,255,255,.06); }
+  .help .tip b { color: var(--orange); }
+  .help .secret { text-align: center; }
+  .help .notify { display: flex; gap: 16px; align-items: center; }
+  .help .notify h2 { margin: 0 0 4px; font-size: 19px; }
+  .help .notify p { margin: 0; color: #C4CBD2; font-size: 15px; }
+  .upd-spin { flex: none; width: 40px; height: 40px; animation: turn 2.4s linear infinite; }
+  @keyframes turn { to { transform: rotate(360deg) } }
+  .help .faq details { border-radius: 16px; background: rgba(0,0,0,.22); box-shadow: inset 0 2px 6px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.06); }
+  .help .faq details + details { margin-top: 10px; }
+  .help .faq summary { list-style: none; cursor: pointer; padding: 14px 52px 14px 16px; font-weight: 700; position: relative; }
+  .help .faq summary::-webkit-details-marker { display: none; }
+  .help .faq summary::before { content: ""; position: absolute; right: 12px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%;
+                               background: linear-gradient(180deg, #ECFB8A, var(--lime)); box-shadow: 0 0 12px rgba(221,246,80,.35), 0 3px 8px rgba(0,0,0,.5); }
+  .help .faq summary::after { content: ""; position: absolute; right: 23px; top: 50%; width: 7px; height: 7px; margin-top: -6px;
+                              border-right: 2px solid #1B1F25; border-bottom: 2px solid #1B1F25; transform: rotate(45deg); transition: transform .25s, margin .25s; }
+  .help .faq details[open] summary::after { transform: rotate(225deg); margin-top: -2px; }
+  .help .faq details p { margin: 0; padding: 0 16px 16px; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .upd-spin { animation: none; } }
 </style>
 </head>
 <body>
@@ -235,7 +269,7 @@
 
       <div id="ready" style="display:grid; gap:18px; width:100%; justify-items:center">
         <div class="card steps">
-          <div class="row"><span class="n">1</span><span class="tx">Увімкніть робота й натисніть кнопку збоку — угорі праворуч на екрані з’явиться значок Bluetooth. Покладіть телефон поруч.</span></div>
+          <div class="row"><span class="n">1</span><span class="tx">Увімкніть робота й натисніть кнопку збоку — угорі праворуч на екрані тричі блимне значок Bluetooth. Покладіть телефон поруч.</span></div>
           <div class="row"><span class="n">2</span><span class="tx">Увімкніть Bluetooth на телефоні.</span></div>
           <div class="row"><span class="n">3</span><span class="tx">Натисніть «Знайти робота».</span></div>
           <div class="row"><span class="n">4</span><span class="tx">Виберіть у списку <b>OXY‑…</b> і натисніть «Підключити».</span></div>
@@ -244,6 +278,7 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>
           Знайти робота
         </button>
+        <button class="btn ghost wide open-help"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 7h6"/></svg>Інструкція</button>
         <button class="btn ghost wide install-btn" hidden>
           <img src="icons/icon-192.png" alt="" width="26" height="26" style="border-radius:7px">Додати OXY на екран телефону</button>
         <p class="muted">Якщо Chrome напише, що йому потрібен дозвіл на пошук пристроїв поблизу, натисніть <b>«Змінити дозволи»</b> →
@@ -345,6 +380,7 @@
         <button class="row" id="ota"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>
           <span class="tx"><div class="t">Перевірити оновлення</div><div class="s" id="s-ver"></div></span></button>
       </div>
+      <button class="btn ghost wide open-help" style="margin-top:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 7h6"/></svg>Інструкція</button>
       <button class="btn ghost wide install-btn" hidden style="margin-top:8px">
         <img src="icons/icon-192.png" alt="" width="26" height="26" style="border-radius:7px">Додати OXY на екран телефону</button>
     </div>
@@ -381,6 +417,76 @@
     <div id="p-list"></div>
     <p class="muted" id="p-hint" style="margin:6px 4px 0">Живете в селі? Введіть назву громади, до якої воно належить.</p>
     <div style="margin-top:18px" id="p-auto-box" hidden><button class="btn ghost wide" id="p-auto">Визначати автоматично (за інтернетом)</button></div>
+  </section>
+</div>
+
+<!-- ===== 5. Інструкція (те саме, що на сайті) ===== -->
+<div class="wrap">
+  <section id="v-help" hidden>
+    <header>
+      <button class="icon-btn" id="h-back" title="Назад" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>Інструкція</h1>
+    </header>
+    <div class="help">
+    <p class="team hero-team">Мене створила молода команда з України. Вона постійно працює над тим, щоб я ставав кращим, —
+      а нові вміння приходять до мене самі.</p>
+
+    <section class="card c4">
+      <h2 style="margin-top:0">Кнопка збоку</h2>
+      <div class="keys">
+        <div class="key k1"><span class="dur">Коротко</span><p>годинник → погода → заряд, кожне натискання — далі</p></div>
+        <div class="key k2"><span class="dur">1,5 с</span><p>тримати, коли на екрані очі, — вимкнути або увімкнути звук</p></div>
+      </div>
+      <div class="well tip">
+        <b>Годинник на столі.</b> Коли на екрані годинник, натисни й тримай кнопку 1,5 с — годинник залишиться на екрані.
+        Коротко натискай — зміниться вигляд годинника. Тримай 1,5 с — повернуться очі.
+      </div>
+      <div class="well tip">
+        <b>Погода на столі.</b> Коли на екрані погода, тримай кнопку 1,5 с — погода залишиться. Натиснеш — повернуться очі.
+      </div>
+      <div class="well tip">
+        <b>Bluetooth.</b> Будь-яке натискання вмикає Bluetooth на 3 хвилини — угорі праворуч тричі блимне значок Bluetooth.
+        Поки ці 3 хвилини не минули, мене можна знайти з телефона.
+      </div>
+    </section>
+
+    <section class="card c5 secret">
+      <h2 style="margin-top:0">Решту — дізнайся сам</h2>
+      <p>Торкнися мене. Візьми в руки. Просто побудь поруч.</p>
+      <p class="muted" style="margin:0">У мене є свій характер — і кілька секретів.</p>
+    </section>
+
+    <section class="card notify">
+      <svg class="upd-spin" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="4" r="3.2" fill="#6FE7F5"/><circle cx="31.3" cy="8.7" r="2.9" fill="#A6EE9F"/><circle cx="36" cy="20" r="2.6" fill="#DDF650"/>
+        <circle cx="31.3" cy="31.3" r="2.3" fill="#ED7334" opacity=".85"/><circle cx="20" cy="36" r="2" fill="#E684B4" opacity=".7"/>
+        <circle cx="8.7" cy="31.3" r="1.8" fill="#C52E79" opacity=".5"/><circle cx="4" cy="20" r="1.6" fill="#C52E79" opacity=".3"/>
+        <circle cx="8.7" cy="8.7" r="1.4" fill="#6FE7F5" opacity=".18"/>
+      </svg>
+      <div>
+        <h2 class="grad">Я оновлююсь сам</h2>
+        <p>Нові вміння приходять через Wi-Fi. Після оновлення я перезапущусь і привітаюсь.</p>
+      </div>
+    </section>
+
+    <section class="card faq">
+      <h2>Питання</h2>
+      <details>
+        <summary>Чому я мовчу?</summary>
+        <p>Вночі, з 23:00 до 7:00, я тихий навмисно. Удень звук міг бути вимкнений кнопкою — коли на екрані очі, потримай її 1,5 с,
+           і він увімкнеться.</p>
+      </details>
+      <details>
+        <summary>Не підключаюсь до Wi-Fi</summary>
+        <p>Мені потрібна мережа 2,4 ГГц (5 ГГц я не бачу). Перевір пароль і вимкни-увімкни мене —
+           моя мережа «OXY-…» для налаштування відкриється знову на 10 хвилин.</p>
+      </details>
+      <details>
+        <summary>Як мене заряджати</summary>
+        <p>Кабелем USB-C. Коротко натискай кнопку, поки не побачиш заряд: очі-батарейки, у яких піднімається вода.</p>
+      </details>
+    </section>
+    </div>
   </section>
 </div>
 
@@ -559,7 +665,7 @@ let view = 'start', info = null, timer = null, toastT = null, cmdBusy = false;
 
 function show(v) {
   view = v;
-  for (const s of ['start', 'guide', 'busy', 'robot', 'wifi', 'place']) $('v-' + s).hidden = s !== v;
+  for (const s of ['start', 'guide', 'busy', 'robot', 'wifi', 'place', 'help']) $('v-' + s).hidden = s !== v;
   window.scrollTo(0, 0);
 }
 function busy(t, s = '') { $('busy-t').textContent = t; $('busy-s').textContent = s; show('busy'); }
@@ -602,7 +708,7 @@ async function find() {
   } catch (e) {
     if (e?.name === 'NotFoundError' && /cancel/i.test(e.message)) { // покупатель закрыл список (часто — робота в нём не было)
       show('start');
-      toast('Немає робота в списку? Натисніть кнопку збоку на роботі — коли вгорі праворуч з’явиться значок Bluetooth, шукайте знову.');
+      toast('Немає робота в списку? Натисніть кнопку збоку на роботі — угорі праворуч тричі блимне значок Bluetooth — і шукайте знову.');
       return;
     }
     disconnect();
@@ -906,6 +1012,13 @@ for (const b of document.querySelectorAll('.install-btn')) b.addEventListener('c
   installEv = null; showInstall(false);
 });
 if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// --- Інструкція: назад — туда, откуда пришли ---
+let helpFrom = 'start';
+for (const b of document.querySelectorAll('.open-help')) b.addEventListener('click', () => { helpFrom = view; show('help'); });
+$('h-back').addEventListener('click', () => {
+  if (helpFrom === 'robot' && dev?.gatt?.connected) backToRobot(); else show('start');
+});
 
 // --- проверка браузера ---
 (async function init() {

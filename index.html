@@ -275,6 +275,8 @@
   .hl { outline-color: var(--lime); }
   /* карточка установки — главное действие: всегда яркая, без «колеса» */
   .js-wheel main .card.wiz { --k: 0; transform: none; opacity: 1; }
+  /* Android: на сайте только установка — инструкция живёт в приложении (решение владельца 2026-11-27) */
+  .only-install .site-info { display: none !important; }
   .hero-team { margin: 0 auto; max-width: 40ch; text-align: center; }
 </style>
 </head>
@@ -396,10 +398,10 @@
       <div class="wz-nav" id="wz-nav" hidden><button class="wz-link" id="wz-back">← Назад</button><span class="muted" id="wz-count"></span></div>
     </section>
 
-    <p class="team hero-team">Мене створила молода команда з України. Вона постійно працює над тим, щоб я ставав кращим, —
+    <p class="team hero-team site-info">Мене створила молода команда з України. Вона постійно працює над тим, щоб я ставав кращим, —
       а нові вміння приходять до мене самі.</p>
 
-    <section class="glass card c4">
+    <section class="glass card c4 site-info">
       <h2 style="margin-top:0">Кнопка збоку</h2>
       <div class="keys">
         <div class="key k1"><span class="dur">Коротко</span><p>годинник → погода → заряд, кожне натискання — далі</p></div>
@@ -413,18 +415,18 @@
         <b>Погода на столі.</b> Коли на екрані погода, тримай кнопку 1,5 с — погода залишиться. Натиснеш — повернуться очі.
       </div>
       <div class="well tip">
-        <b>Bluetooth.</b> Будь-яке натискання вмикає Bluetooth на 3 хвилини — угорі праворуч з’являється значок Bluetooth.
-        Поки його видно, мене можна знайти з телефона.
+        <b>Bluetooth.</b> Будь-яке натискання вмикає Bluetooth на 3 хвилини — угорі праворуч тричі блимне значок Bluetooth.
+        Поки ці 3 хвилини не минули, мене можна знайти з телефона.
       </div>
     </section>
 
-    <section class="glass card c5 secret">
+    <section class="glass card c5 secret site-info">
       <h2 style="margin-top:0">Решту — дізнайся сам</h2>
       <p>Торкнися мене. Візьми в руки. Просто побудь поруч.</p>
       <p class="muted" style="margin:0">У мене є свій характер — і кілька секретів.</p>
     </section>
 
-    <section class="card notify">
+    <section class="card notify site-info">
       <svg class="spin" viewBox="0 0 40 40" aria-hidden="true">
         <circle cx="20" cy="4" r="3.2" fill="#6FE7F5"/><circle cx="31.3" cy="8.7" r="2.9" fill="#A6EE9F"/><circle cx="36" cy="20" r="2.6" fill="#DDF650"/>
         <circle cx="31.3" cy="31.3" r="2.3" fill="#ED7334" opacity=".85"/><circle cx="20" cy="36" r="2" fill="#E684B4" opacity=".7"/>
@@ -437,7 +439,7 @@
       </div>
     </section>
 
-    <section class="glass faq">
+    <section class="glass faq site-info">
       <h2>Питання</h2>
       <details>
         <summary>Чому я мовчу?</summary>
@@ -551,6 +553,7 @@
   if (ios) set(WIFI[0]);
   else if (android && !navigator.bluetooth) set('a-chrome');   // камера/мессенджер открыли страницу у себя
   else if (android) set('i-install');
+  if (android) document.documentElement.classList.add('only-install');
   else set('i-desk');
   if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
